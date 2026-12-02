@@ -11,6 +11,7 @@ export default function PortfolioShell({ page, onNavigate, theme, onThemeChange,
   const [palette, setPalette] = useState("Original");
   const progressRef = useRef(null);
   const glowRef = useRef(null);
+  const contentRef = useRef(null);
 
   useEffect(() => {
     let frame = 0;
@@ -47,8 +48,23 @@ export default function PortfolioShell({ page, onNavigate, theme, onThemeChange,
       }),
       { threshold: 0.12 },
     );
-    document.querySelectorAll(".reveal-on-scroll").forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    const observeReveals = (node) => {
+      if (!(node instanceof Element)) return;
+      if (node.matches(".reveal-on-scroll")) observer.observe(node);
+      node.querySelectorAll(".reveal-on-scroll").forEach((element) => observer.observe(element));
+    };
+    const content = contentRef.current;
+    const mutations = new MutationObserver((records) => {
+      records.forEach((record) => record.addedNodes.forEach(observeReveals));
+    });
+
+    observeReveals(content);
+    if (content) mutations.observe(content, { childList: true, subtree: true });
+
+    return () => {
+      mutations.disconnect();
+      observer.disconnect();
+    };
   }, [page]);
 
   return (
@@ -61,7 +77,7 @@ export default function PortfolioShell({ page, onNavigate, theme, onThemeChange,
         </>
       )}
       {page !== "story" && <PortfolioNavigation page={page} onNavigate={onNavigate} theme={theme} onThemeChange={onThemeChange} />}
-      <div className="portfolio-content">
+      <div className="portfolio-content" ref={contentRef}>
         <Suspense fallback={isBooting ? null : <PortfolioLoader />}>
           {page === "projects" ? <ProjectsPage /> : page === "contact" ? <ContactPage /> : <StoryPage onNavigate={onNavigate} onPaletteChange={setPalette} palette={palette} />}
         </Suspense>

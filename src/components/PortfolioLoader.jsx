@@ -9,12 +9,8 @@ const decisionStages = ["DATA", "SIGNAL", "DECISION", "IMPACT"];
 
 export default function PortfolioLoader({ exiting = false }) {
   return (
-    <div
-      className={`portfolio-loader${exiting ? " is-exiting" : ""}`}
-      role="status"
-      aria-live="polite"
-    >
-      <div className="portfolio-loader__content">
+    <div className={`portfolio-loader${exiting ? " is-exiting" : ""}`}>
+      <div className="portfolio-loader__content" role="status" aria-live="polite">
         <p className="portfolio-loader__eyebrow">
           <span aria-hidden="true" />
           AUSTINE AGUNDA <i>·</i> NAIROBI, KENYA

@@ -5,7 +5,7 @@ export default function ProjectsPage() {
   return (
     <main className="projects-page">
       <section className="projects-page-heading section-wrap" data-scene-stage="3.1">
-        <p className="eyebrow">PROJECT ARCHIVE / 001—003</p>
+        <p className="eyebrow">PROJECT ARCHIVE / 001—005</p>
         <h1>Questions made<br /><em>visible.</em></h1>
         <p>Data tools, digital experiences, and small experiments. Nothing else—just the work.</p>
         <span className="archive-coordinate">SCROLL TO BROWSE / ↘</span>

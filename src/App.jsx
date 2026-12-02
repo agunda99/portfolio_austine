@@ -1,6 +1,10 @@
-import { useEffect, useState } from "react";
-import IntroPage from "./components/IntroPage.jsx";
-import PortfolioShell from "./components/PortfolioShell.jsx";
+import { lazy, Suspense, useEffect, useState } from "react";
+import IntroPage from "./pages/IntroPage.jsx";
+import PortfolioLoader from "./components/PortfolioLoader.jsx";
+
+const PortfolioShell = lazy(() => import("./components/PortfolioShell.jsx"));
+const BOOT_LOADER_DURATION = 3000;
+const BOOT_LOADER_EXIT_DURATION = 340;
 
 function pageFromHash() {
   if (window.location.hash === "#projects") return "projects";
@@ -12,6 +16,24 @@ function pageFromHash() {
 export default function App() {
   const [page, setPage] = useState(pageFromHash);
   const [theme, setTheme] = useState("light");
+  const [bootLoaderVisible, setBootLoaderVisible] = useState(true);
+  const [bootLoaderExiting, setBootLoaderExiting] = useState(false);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const displayDuration = BOOT_LOADER_DURATION;
+    const exitDuration = reducedMotion ? 0 : BOOT_LOADER_EXIT_DURATION;
+    const exitTimer = window.setTimeout(() => setBootLoaderExiting(true), displayDuration);
+    const removeTimer = window.setTimeout(
+      () => setBootLoaderVisible(false),
+      displayDuration + exitDuration,
+    );
+
+    return () => {
+      window.clearTimeout(exitTimer);
+      window.clearTimeout(removeTimer);
+    };
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -38,7 +60,14 @@ export default function App() {
     setTheme((current) => current === "light" ? "dark" : "light");
   }
 
-  return page === "intro"
-    ? <IntroPage onOpen={() => navigate("story")} theme={theme} onThemeChange={toggleTheme} />
-    : <PortfolioShell page={page} onNavigate={navigate} theme={theme} onThemeChange={toggleTheme} />;
+  return (
+    <>
+      <Suspense fallback={bootLoaderVisible ? null : <PortfolioLoader />}>
+        {page === "intro"
+          ? <IntroPage onOpen={() => navigate("story")} onNavigate={navigate} theme={theme} onThemeChange={toggleTheme} />
+          : <PortfolioShell page={page} onNavigate={navigate} theme={theme} onThemeChange={toggleTheme} isBooting={bootLoaderVisible} />}
+      </Suspense>
+      {bootLoaderVisible && <PortfolioLoader exiting={bootLoaderExiting} />}
+    </>
+  );
 }

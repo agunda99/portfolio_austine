@@ -30,4 +30,25 @@ export const projects = [
     tags: ["SQL", "PostgreSQL", "Credit risk"],
     source: "https://github.com/agunda99/Loans-Data-Analytics-Project",
   },
+  {
+    title: "Data Jobs Dashboard",
+    type: "Power BI · Job market analytics",
+    description:
+      "An interactive exploration of 2024 data-science job postings, salary benchmarks, role comparisons, and location trends with filters and drill-through views.",
+    image: "/projects/data-jobs-dashboard.png",
+    alt: "Power BI dashboard showing data job market and salary visualizations",
+    tags: ["Power BI", "Power Query", "DAX", "Data visualization"],
+    demo: "https://agunda99.github.io/Data-Jobs-Dashboard-with-Power-BI/",
+    source: "https://github.com/agunda99/Data-Jobs-Dashboard-with-Power-BI",
+  },
+  {
+    title: "Food Delivery Growth Analytics",
+    type: "Customer growth · Jupyter notebook",
+    description:
+      "A pandas notebook exploring customer growth, order value, repeat behavior, retention cohorts, and conversion while clearly separating public data from synthetic practice examples.",
+    image: "/projects/food-growth-analytics.svg",
+    alt: "Illustrative customer cohort and retention charts for a food delivery analytics project",
+    tags: ["Python", "Pandas", "Jupyter", "Cohort analysis"],
+    source: "https://github.com/agunda99/Food-Delivery-Growth-Analytics-Project",
+  },
 ];

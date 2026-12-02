@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" fill="none">
+  <rect width="900" height="600" fill="#15241D"/>
+  <path d="M0 74h900M0 526h900" stroke="#FFFFFF" stroke-opacity=".12"/>
+  <text x="54" y="48" fill="#D9E7D7" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">GROWTH NOTES / FOOD DELIVERY</text>
+  <text x="54" y="125" fill="#F3F4EC" font-family="Georgia,serif" font-size="44">Repeat behavior,</text>
+  <text x="54" y="176" fill="#B5D58B" font-family="Georgia,serif" font-size="44">made visible.</text>
+  <rect x="54" y="220" width="792" height="260" rx="12" fill="#1C3027" stroke="#FFFFFF" stroke-opacity=".14"/>
+  <text x="82" y="260" fill="#D9E7D7" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">RETENTION COHORTS / ILLUSTRATIVE</text>
+  <path d="M82 296h736M82 340h736M82 384h736M82 428h736" stroke="#FFFFFF" stroke-opacity=".09"/>
+  <text x="84" y="324" fill="#9EADA1" font-family="Arial,sans-serif" font-size="11">NEW</text>
+  <text x="84" y="368" fill="#9EADA1" font-family="Arial,sans-serif" font-size="11">RETURNING</text>
+  <text x="84" y="412" fill="#9EADA1" font-family="Arial,sans-serif" font-size="11">LOYAL</text>
+  <rect x="190" y="307" width="112" height="18" rx="4" fill="#9BCB7A"/>
+  <rect x="310" y="307" width="158" height="18" rx="4" fill="#9BCB7A" fill-opacity=".72"/>
+  <rect x="476" y="307" width="96" height="18" rx="4" fill="#9BCB7A" fill-opacity=".48"/>
+  <rect x="190" y="351" width="86" height="18" rx="4" fill="#E0B56D"/>
+  <rect x="284" y="351" width="134" height="18" rx="4" fill="#E0B56D" fill-opacity=".68"/>
+  <rect x="426" y="351" width="74" height="18" rx="4" fill="#E0B56D" fill-opacity=".42"/>
+  <rect x="190" y="395" width="62" height="18" rx="4" fill="#91B9BB"/>
+  <rect x="260" y="395" width="102" height="18" rx="4" fill="#91B9BB" fill-opacity=".68"/>
+  <rect x="370" y="395" width="54" height="18" rx="4" fill="#91B9BB" fill-opacity=".42"/>
+  <text x="190" y="453" fill="#9EADA1" font-family="Arial,sans-serif" font-size="10">FIRST ORDER</text>
+  <text x="350" y="453" fill="#9EADA1" font-family="Arial,sans-serif" font-size="10">NEXT MONTH</text>
+  <text x="510" y="453" fill="#9EADA1" font-family="Arial,sans-serif" font-size="10">LATER</text>
+  <text x="54" y="563" fill="#9EADA1" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">PYTHON · PANDAS · COHORT ANALYSIS</text>
+  <circle cx="822" cy="48" r="13" fill="#B5D58B"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="background" x1="86" y1="48" x2="1093" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F2EB"/>
+      <stop offset="1" stop-color="#E1E9DF"/>
+    </linearGradient>
+    <linearGradient id="orb" x1="771" y1="87" x2="1110" y2="561" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D65B38"/>
+      <stop offset="1" stop-color="#2E7467"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <circle cx="947" cy="320" r="205" stroke="#2E7467" stroke-opacity=".22" stroke-width="2"/>
+  <circle cx="947" cy="320" r="150" stroke="#D65B38" stroke-opacity=".3" stroke-width="2"/>
+  <circle cx="947" cy="320" r="92" fill="url(#orb)" fill-opacity=".12"/>
+  <text x="88" y="115" fill="#2E7467" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="5">NAIROBI, KENYA · DATA WITH INTENTION</text>
+  <text x="82" y="300" fill="#20231F" font-family="Georgia,serif" font-size="88" letter-spacing="-5">Austine</text>
+  <text x="82" y="396" fill="#20231F" font-family="Georgia,serif" font-size="88" letter-spacing="-5">Agunda<tspan fill="#D65B38">.</tspan></text>
+  <text x="90" y="472" fill="#5E665E" font-family="Arial,sans-serif" font-size="22" font-weight="600" letter-spacing="1">DATA ANALYST · DEVELOPER · BRAND STRATEGIST</text>
+  <text x="90" y="546" fill="#73756D" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">ANALYTICS · CUSTOMER INSIGHT · DIGITAL EXPERIENCES</text>
+  <text x="892" y="359" fill="#20231F" font-family="Georgia,serif" font-size="178" letter-spacing="-20">A<tspan fill="#D65B38">.</tspan></text>
+</svg>

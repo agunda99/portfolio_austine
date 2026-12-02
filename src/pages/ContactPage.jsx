@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ContactDataField from "../components/ContactDataField.jsx";
+import { contactEmail, contactPhone, emailContactHref, textContactHref } from "../data/contact.js";
 
 export default function ContactPage() {
   const [formStatus, setFormStatus] = useState("");
@@ -9,7 +10,7 @@ export default function ContactPage() {
     const values = new FormData(event.currentTarget);
     const subject = `Portfolio hello from ${values.get("name")}`;
     const message = [`Name: ${values.get("name")}`, `Email: ${values.get("email")}`, "", values.get("message")].join("\n");
-    window.location.href = `mailto:agundaaustine@yahoo.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
     setFormStatus("Your email app should open with this message ready to send.");
   }
 
@@ -20,10 +21,11 @@ export default function ContactPage() {
         <p className="eyebrow">CONTACT / OPEN CHANNEL</p><h1>Make a little<br /><em>signal.</em></h1>
         <p>Have a question, a useful problem, or an unexpected collaboration in mind? Send a note. I’m in Nairobi, Kenya.</p>
         <div className="contact-addresses">
-          <a href="mailto:agundaaustine@yahoo.com"><span>EMAIL</span>agundaaustine@yahoo.com ↗</a>
-          <a href="tel:+254707835758"><span>PHONE</span>+254 707 835 758 ↗</a>
+          <a href={emailContactHref}><span>EMAIL</span>{contactEmail} ↗</a>
+          <a href={`tel:${contactPhone}`}><span>PHONE</span>+254 707 835 758 ↗</a>
+          <a href={textContactHref}><span>TEXT</span>Send a message ↗</a>
           <a href="https://github.com/agunda99" target="_blank" rel="noreferrer"><span>GITHUB</span>@agunda99 ↗</a>
-          <a href="https://linkedin.com/in/austine_agunda" target="_blank" rel="noreferrer"><span>LINKEDIN</span>austine_agunda ↗</a>
+          <a href="https://www.linkedin.com/in/agunda-austine" target="_blank" rel="noreferrer"><span>LINKEDIN</span>agunda-austine ↗</a>
         </div>
       </div>
       <form className="contact-form reveal-on-scroll" onSubmit={handleSubmit}>

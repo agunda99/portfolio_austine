@@ -31,7 +31,8 @@ const chartBars = [38, 51, 45, 63, 57, 76, 69, 89, 80, 100, 91, 73];
 export default function StoryPage({ onNavigate }) {
   const { scrollState, activeSection } = useScrollStory();
   const [isPaused, setIsPaused] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const isLight = activeSection >= 3;
+  const [themeOverride, setThemeOverride] = useState(null);
+  const isLight = themeOverride ?? activeSection >= 3;
 
   return (
     <main
@@ -68,20 +69,37 @@ export default function StoryPage({ onNavigate }) {
         ))}
       </div>
 
-      <header className="story-topbar">
-        <a className="story-brand" href="#portfolio" onClick={(event) => { event.preventDefault(); onNavigate?.("story"); }}>
+      <header className={`story-topbar${activeSection > 0 ? " is-scrolled" : ""}`}>
+        <a className="story-brand" href="#intro" aria-label="Austine Agunda intro" onClick={(event) => { event.preventDefault(); onNavigate?.("intro"); }}>
           AA<span>.</span>
-          <small>FIELD NOTES / 001</small>
         </a>
         <div className="story-live"><span /> THE SIGNAL IN THE NOISE</div>
-        <button
-          className="story-motion-toggle"
-          type="button"
-          onClick={() => setIsPaused((paused) => !paused)}
-          aria-pressed={isPaused}
-        >
-          {isPaused ? "Resume motion" : "Pause motion"}
-        </button>
+        <div className="story-topbar-controls">
+          <nav className="story-page-nav" aria-label="Main navigation">
+            <a href="#intro" onClick={(event) => { event.preventDefault(); onNavigate?.("intro"); }}>Intro</a>
+            <a href="#projects" onClick={(event) => { event.preventDefault(); onNavigate?.("projects"); }}>Projects</a>
+            <a href="#contact" onClick={(event) => { event.preventDefault(); onNavigate?.("contact"); }}>Contact</a>
+          </nav>
+          <div className="story-topbar-actions">
+            <button
+              className="story-motion-toggle story-theme-toggle"
+              type="button"
+              onClick={() => setThemeOverride((current) => !(current ?? isLight))}
+              aria-label={isLight ? "Switch story to dark mode" : "Switch story to light mode"}
+              title={isLight ? "Switch story to dark mode" : "Switch story to light mode"}
+            >
+              {isLight ? "☾" : "☼"}
+            </button>
+            <button
+              className="story-motion-toggle"
+              type="button"
+              onClick={() => setIsPaused((paused) => !paused)}
+              aria-pressed={isPaused}
+            >
+              {isPaused ? "Resume motion" : "Pause motion"}
+            </button>
+          </div>
+        </div>
       </header>
 
       <nav className="story-side-index" aria-label="Story chapters">
@@ -204,7 +222,7 @@ export default function StoryPage({ onNavigate }) {
           <p className="story-kicker story-reveal"><span>04</span> / THE REVELATION — LIGHT</p>
           <h2 className="story-reveal">Chaos becomes<br /><em>a story.</em></h2>
           <p className="story-lede story-reveal">
-            Chaos becomes order. The noise into signal, Signal to decision &amp; the decision directs the story. Suddenly, I&apos;m not blind anymore. I see the road ahead &ndash; The Future is clear.
+            The signal is only the start. We weigh the evidence, make the trade-offs visible, and turn the decision into a clear next step.
           </p>
           <div className="story-quote-card story-quote-card--light story-reveal">
             <blockquote>“Data is the new oil.”</blockquote>

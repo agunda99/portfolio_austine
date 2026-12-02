@@ -1,12 +1,13 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import PortfolioNavigation from "./PortfolioNavigation.jsx";
-import StoryPage from "../pages/StoryPage.jsx";
-import ProjectsPage from "../pages/ProjectsPage.jsx";
-import ContactPage from "../pages/ContactPage.jsx";
+import PortfolioLoader from "./PortfolioLoader.jsx";
 
 const ThreeStudy = lazy(() => import("../ThreeStudy.jsx"));
+const StoryPage = lazy(() => import("../pages/StoryPage.jsx"));
+const ProjectsPage = lazy(() => import("../pages/ProjectsPage.jsx"));
+const ContactPage = lazy(() => import("../pages/ContactPage.jsx"));
 
-export default function PortfolioShell({ page, onNavigate, theme, onThemeChange }) {
+export default function PortfolioShell({ page, onNavigate, theme, onThemeChange, isBooting }) {
   const [palette, setPalette] = useState("Original");
   const progressRef = useRef(null);
   const glowRef = useRef(null);
@@ -61,7 +62,9 @@ export default function PortfolioShell({ page, onNavigate, theme, onThemeChange 
       )}
       {page !== "story" && <PortfolioNavigation page={page} onNavigate={onNavigate} theme={theme} onThemeChange={onThemeChange} />}
       <div className="portfolio-content">
-        {page === "projects" ? <ProjectsPage /> : page === "contact" ? <ContactPage /> : <StoryPage onNavigate={onNavigate} onPaletteChange={setPalette} palette={palette} />}
+        <Suspense fallback={isBooting ? null : <PortfolioLoader />}>
+          {page === "projects" ? <ProjectsPage /> : page === "contact" ? <ContactPage /> : <StoryPage onNavigate={onNavigate} onPaletteChange={setPalette} palette={palette} />}
+        </Suspense>
       </div>
       {page !== "story" && (
         <footer className="portfolio-footer section-wrap">
